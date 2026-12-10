@@ -1,0 +1,34 @@
+# ==============================================================================
+# /etc/fail2ban/jail.local (Exemplo de Mitigacao contra Forca Bruta)
+# Bloqueia IPs apos multiplas falhas de autenticacao em FTP, HTTP e SSH.
+# ==============================================================================
+
+[DEFAULT]
+# Tempo de banimento (15 minutos)
+bantime  = 15m
+# Janela de observacao das falhas (10 minutos)
+findtime = 10m
+# Numero maximo de tentativas antes do bloqueio
+maxretry = 5
+# Ignorar loopback
+ignoreip = 127.0.0.1/8 ::1
+
+[vsftpd]
+enabled  = true
+port     = ftp,ftp-data,ftps,ftps-data
+logpath  = /var/log/vsftpd.log
+maxretry = 3
+bantime  = 30m
+
+[apache-auth]
+enabled  = true
+port     = http,https
+logpath  = %(apache_error_log)s
+maxretry = 5
+
+[sshd]
+enabled  = true
+port     = ssh
+logpath  = %(sshd_log)s
+maxretry = 3
+bantime  = 1h

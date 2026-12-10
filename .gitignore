@@ -1,0 +1,12 @@
+# Logs e saídas temporárias de execução
+*.log
+*.txt~
+medusa_output/
+scans/
+*.nmap
+*.gnmap
+*.xml
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
